@@ -19,9 +19,9 @@ const _ = grpc.SupportPackageIsVersion7
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BookServiceClient interface {
-	// ListBooks returns the list of all books available in the library without any pagination.
+	// ListBooks returns the list of books available in the library without any pagination.
 	ListBooks(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*ListBookResponse, error)
-	// DeleteBook deletes the book from the library. Warning! This action cannot be revert and doesn't require any confirmation.
+	// DeleteBook deletes the book from the library. Warning! This action cannot be reverted and doesn't require any confirmation.
 	DeleteBook(ctx context.Context, in *DeleteBookRequest, opts ...grpc.CallOption) (*Book, error)
 	// CreateBook creates a book in the library. We do not de-duplicate the requests as this is the tutorial API.
 	CreateBook(ctx context.Context, in *Book, opts ...grpc.CallOption) (*Book, error)
@@ -66,9 +66,9 @@ func (c *bookServiceClient) CreateBook(ctx context.Context, in *Book, opts ...gr
 // All implementations must embed UnimplementedBookServiceServer
 // for forward compatibility
 type BookServiceServer interface {
-	// ListBooks returns the list of all books available in the library without any pagination.
+	// ListBooks returns the list of books available in the library without any pagination.
 	ListBooks(context.Context, *emptypb.Empty) (*ListBookResponse, error)
-	// DeleteBook deletes the book from the library. Warning! This action cannot be revert and doesn't require any confirmation.
+	// DeleteBook deletes the book from the library. Warning! This action cannot be reverted and doesn't require any confirmation.
 	DeleteBook(context.Context, *DeleteBookRequest) (*Book, error)
 	// CreateBook creates a book in the library. We do not de-duplicate the requests as this is the tutorial API.
 	CreateBook(context.Context, *Book) (*Book, error)
